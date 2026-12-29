@@ -1,0 +1,52 @@
+{
+  "project": "Blue Team Sentinel — SOC Operations & AI-Augmented Defense",
+  "edition": "Draft Edition",
+  "updated": "2026-12-29",
+  "policy": "FOSS-only. Code MIT; documents and figures CC BY-SA 4.0; sample data synthetic (no real-party indicators).",
+  "documents": [
+    {
+      "kind": "prose",
+      "title": "Main Book, Companion Workbook, Tutorial Series, Training Guides",
+      "license": "CC-BY-SA-4.0",
+      "author": "Sean Wong",
+      "note": "Original prose written for this project; reference repositories informed structure only, zero text reuse."
+    },
+    {
+      "kind": "figure",
+      "title": "All diagrams and cartoon panels (figures/*.png)",
+      "license": "CC-BY-SA-4.0",
+      "tool": "matplotlib via scripts/build/figures.py",
+      "note": "Original flat-style artwork generated programmatically."
+    },
+    {
+      "kind": "data",
+      "title": "Sample datasets (app/samples/*)",
+      "license": "CC-BY-SA-4.0",
+      "generator": "app/scripts/generate-samples.mjs",
+      "note": "Synthetic. Timestamps pinned to 2026-03-14; IPs use documentation/private ranges; domains are example-style."
+    },
+    {
+      "kind": "icon",
+      "title": "UI icons (lucide-react)",
+      "license": "ISC",
+      "url": "https://lucide.dev",
+      "attribution": "Lucide Contributors"
+    },
+    {
+      "kind": "framework-reference",
+      "title": "MITRE ATT&CK technique identifiers",
+      "license": "CC-BY-4.0 (ATT&CK data)",
+      "url": "https://attack.mitre.org",
+      "attribution": "MITRE ATT&CK® is a registered trademark of The MITRE Corporation."
+    }
+  ],
+  "informedByNotIncluded": [
+    { "name": "Blue-Team-Roadmap (keraattin)", "license": "MIT", "use": "curriculum-phase inspiration; no text copied" },
+    { "name": "soc-roadmap-2026-27", "license": "MIT", "use": "6-project portfolio framing inspiration; no text copied" },
+    { "name": "Blueteam-Crash-Course", "license": "CC-BY-4.0", "use": "foundations pedagogy inspiration; no text copied" },
+    { "name": "blue-team-labs & Security_BlueTeam_Challenge", "license": "unlicensed public write-ups", "use": "lab scenario inspiration, rewritten fresh with synthetic IOCs" },
+    { "name": "ai-soc-assistant", "license": "MIT", "use": "alert-pipeline architecture pattern inspiration; no code copied" },
+    { "name": "Blue Team Books PDFs", "license": "copyrighted", "use": "concept grounding ONLY; zero reproduction" },
+    { "name": "Sample Web Site.zip", "license": "n/a", "use": "scraper artifact (HTTrack debris) — inspected for layout ideas, remediated and excluded from the build" }
+  ]
+}

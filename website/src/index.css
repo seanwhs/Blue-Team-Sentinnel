@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 217 33% 90%;
+    --card: 222 44% 9%;
+    --card-foreground: 217 33% 90%;
+    --primary: 210 100% 55%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 220 32% 14%;
+    --secondary-foreground: 217 33% 85%;
+    --muted: 220 30% 13%;
+    --muted-foreground: 217 20% 62%;
+    --accent: 199 90% 48%;
+    --accent-foreground: 222 47% 6%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 219 30% 18%;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; }
+}
+
+/* Reader typography for rendered markdown */
+.reader-body { @apply text-[15px] leading-7; }
+.reader-body h1 { @apply text-3xl font-bold mt-10 mb-4 text-white; }
+.reader-body h2 { @apply text-2xl font-semibold mt-10 mb-3 border-b border-border pb-2; }
+.reader-body h3 { @apply text-lg font-semibold mt-8 mb-2 text-white/90; }
+.reader-body h4 { @apply text-base font-semibold mt-6 mb-2; }
+.reader-body p { @apply my-3 text-foreground/90; }
+.reader-body ul { @apply list-disc pl-6 my-3 space-y-1; }
+.reader-body ol { @apply list-decimal pl-6 my-3 space-y-1; }
+.reader-body a { @apply text-primary underline underline-offset-4; }
+.reader-body code { @apply font-mono text-[13px] bg-secondary rounded px-1.5 py-0.5; }
+.reader-body pre { @apply font-mono text-[13px] bg-card border border-border rounded-lg p-4 my-4 overflow-x-auto leading-6; }
+.reader-body pre code { @apply bg-transparent p-0; }
+.reader-body table { @apply w-full text-sm my-4 border-collapse; }
+.reader-body th { @apply text-left font-semibold border border-border bg-secondary px-3 py-2; }
+.reader-body td { @apply text-left border border-border px-3 py-2 align-top; }
+.reader-body blockquote { @apply border-l-4 rounded-r-lg px-4 py-3 my-4 bg-card; }
+.reader-body blockquote p { @apply my-1; }
+.reader-body img { @apply rounded-lg border border-border my-4 max-w-full; }
+
+/* Callout variants parsed by DocReader */
+.callout-key { @apply border-primary/60 bg-primary/5; }
+.callout-pitfall { @apply border-destructive/70 bg-destructive/10; }
+.callout-jargon { @apply border-accent/60 bg-accent/5; }
+.callout-toolbox { @apply border-emerald-600/60 bg-emerald-900/10; }
+.callout-cartoon { @apply border-amber-500/60 bg-amber-900/10; }
+
+/* Token colors for the lightweight code highlighter */
+.tok-kw { color: #c792ea; }
+.tok-str { color: #a5d6a7; }
+.tok-num { color: #f7bb5c; }
+.tok-com { color: #64748b; font-style: italic; }
+.tok-fn { color: #82aaff; }
+
+@media print {
+  header nav, footer, .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+}

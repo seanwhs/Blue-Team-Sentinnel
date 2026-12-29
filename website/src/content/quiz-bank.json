@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "q-m0-1", "moduleId": 0, "difficulty": "easy",
+      "stem": "In the SOC triage loop, what is the correct order of the core phases?",
+      "options": ["Contain → Detect → Triage → Learn", "Detect → Triage → Contain → Learn", "Triage → Learn → Detect → Contain", "Learn → Contain → Triage → Detect"],
+      "answer": 1,
+      "rationale": "The loop runs Detect → Triage → Contain (then eradicate/recover) → Learn. Learning feeds detections back into the Detect phase; you cannot contain something you have not triaged."
+    },
+    {
+      "id": "q-m0-2", "moduleId": 0, "difficulty": "easy",
+      "stem": "Which port/protocol pair is the classic #1 ransomware entry vector highlighted in the course port table?",
+      "options": ["22 / SSH", "3389 / RDP", "53 / DNS", "445 / SMB"],
+      "answer": 1,
+      "rationale": "RDP on 3389 exposed to the internet is a leading ransomware entry vector: attackers brute-force or buy credentials and log in with valid accounts (T1078)."
+    },
+    {
+      "id": "q-m0-3", "moduleId": 0, "difficulty": "medium",
+      "stem": "In MITRE ATT&CK, what is the difference between a tactic and a technique?",
+      "options": ["Tactics are tools; techniques are vendors", "Tactics are the WHY (goal); techniques are the HOW (actions)", "Tactics are defenses; techniques are attacks", "They are synonyms — no difference"],
+      "answer": 1,
+      "rationale": "A tactic is the adversary's tactical goal (e.g., Credential Access); a technique is how the goal is achieved (e.g., T1110.001 Password Guessing). Sub-techniques add specificity."
+    },
+    {
+      "id": "q-m0-4", "moduleId": 0, "difficulty": "medium",
+      "stem": "A detection that fires only when a compliance checkbox needs ticking is an example of…",
+      "options": ["Detection engineering", "Checkbox compliance mindset — a pitfall", "Threat hunting", "Kill-chain analysis"],
+      "answer": 1,
+      "rationale": "The Module 0 pitfall: rules written for audit evidence rather than real adversary behavior create noise without coverage. Rules should map to ATT&CK behaviors you actually expect to see."
+    },
+    {
+      "id": "q-m0-5", "moduleId": 0, "difficulty": "easy",
+      "stem": "Which skill does the Four-Question Framework (What/Why/When/How) primarily build?",
+      "options": ["Memorizing tool CLI flags", "Structured reasoning under time pressure", "Writing malware", "Compliance reporting"],
+      "answer": 1,
+      "rationale": "The framework forces you to define a concept, justify its importance, place it in the workflow's timing, and execute it — the reasoning pattern interviewers probe."
+    },
+    {
+      "id": "q-m1-1", "moduleId": 1, "difficulty": "easy",
+      "stem": "In an auth.log line 'Mar 14 09:12:03 web01 sshd[2213]: Failed password …', what is 2213?",
+      "options": ["User ID", "Process ID of sshd", "Port number", "Event code"],
+      "answer": 1,
+      "rationale": "Syslog format is 'time host process[pid]: message' — 2213 is the sshd process's PID; it groups lines from one daemon instance."
+    },
+    {
+      "id": "q-m1-2", "moduleId": 1, "difficulty": "medium",
+      "stem": "The kit's brute-force rule uses threshold {count: 8, windowSeconds: 600, groupBy: 'ip'}. What does groupBy change?",
+      "options": ["Counts failures across ALL IPs together", "Counts failures per source IP separately", "Blocks the IP after 8 failures", "Sorts findings by IP"],
+      "answer": 1,
+      "rationale": "groupBy makes the sliding window per-group: 8 failures from ONE source fires; two attackers with 4 failures each do not stack into a false positive."
+    },
+    {
+      "id": "q-m1-3", "moduleId": 1, "difficulty": "hard",
+      "stem": "You lower the brute-force threshold to 3 failures/60s and get hundreds of false positives. Best first fix?",
+      "options": ["Delete the rule", "Tune the threshold and allowlist known noisy sources, then re-test on golden samples", "Raise server password policy", "Ignore the alerts"],
+      "answer": 1,
+      "rationale": "Module 1 pitfall: thresholds need tuning against real baselines. Keep the rule, adjust count/window, allowlist benign noisy sources (e.g., vulnerability scanners), and validate against golden samples before redeploying."
+    },
+    {
+      "id": "q-m1-4", "moduleId": 1, "difficulty": "medium",
+      "stem": "Why does the course insist on UTC when reading logs from multiple systems?",
+      "options": ["UTC is required by law", "Local-timezone offsets create misleading event timelines", "UTC is faster to parse", "Servers cannot log local time"],
+      "answer": 1,
+      "rationale": "The Module 1 pitfall: a server on UTC+8 next to one on UTC-5 makes 'later' timestamps actually earlier events — correlation breaks. Normalize everything to UTC."
+    },
+    {
+      "id": "q-m1-5", "moduleId": 1, "difficulty": "easy",
+      "stem": "Windows Event ID 4625 means…",
+      "options": ["Successful logon", "Failed logon attempt", "Service installed", "Process created"],
+      "answer": 1,
+      "rationale": "4625 is the failed-logon event; 4624 is success, 7045 new service, Sysmon EID 1 process creation. Bursts of 4625 for one account suggest spraying (T1110.003)."
+    },
+    {
+      "id": "q-m2-1", "moduleId": 2, "difficulty": "easy",
+      "stem": "SPF, DKIM, and DMARC all passed on a phishing email. What does that actually prove?",
+      "options": ["The email is legitimate", "The sender's own domain is properly configured — not that the brand is real", "The brand approved the email", "DMARC was skipped"],
+      "answer": 1,
+      "rationale": "The Module 2 key concept: authentication validates the SENDING domain's configuration. Attackers configure their own domains correctly and pass all three checks while impersonating a brand in the display name."
+    },
+    {
+      "id": "q-m2-2", "moduleId": 2, "difficulty": "medium",
+      "stem": "Which header comparison best exposes reply-diversion in a phishing lure?",
+      "options": ["Subject vs Date", "From domain vs Reply-To domain", "Message-ID length", "Content-Type vs boundary"],
+      "answer": 1,
+      "rationale": "A Reply-To domain differing from the From domain sends your reply to the attacker. The kit flags this as suspicious or malicious depending on the auth results."
+    },
+    {
+      "id": "q-m2-3", "moduleId": 2, "difficulty": "medium",
+      "stem": "An attachment named Invoice.pdf.bin with MIME application/octet-stream should be treated as…",
+      "options": ["A harmless renamed image", "Potentially executable — disguised payload", "A corrupted archive", "A broken link"],
+      "answer": 1,
+      "rationale": "The .bin extension with octet-stream MIME discourages casual inspection and often wraps executables or macro documents. The kit escalates this to a malicious reason."
+    },
+    {
+      "id": "q-m2-4", "moduleId": 2, "difficulty": "hard",
+      "stem": "You must inspect a suspicious attachment NOW. Which environment is acceptable?",
+      "options": ["Your production workstation", "An isolated VM with snapshots and no shared folders", "Your phone's browser", "The CFO's laptop"],
+      "answer": 1,
+      "rationale": "Module 2 pitfall: detonating or opening payloads on production machines risks real compromise. Use an isolated, snapshotted VM; keep evidence off shared folders."
+    },
+    {
+      "id": "q-m2-5", "moduleId": 2, "difficulty": "easy",
+      "stem": "What does dmarc=none mean?",
+      "options": ["DMARC failed", "The domain publishes no DMARC policy — brand display names are unauthenticated", "DMARC is enforced", "The message was quarantined"],
+      "answer": 1,
+      "rationale": "dmarc=none means no enforcement policy exists, so receivers do nothing on failure. The kit treats it as a suspicious signal because impersonation has no backstop."
+    },
+    {
+      "id": "q-m3-1", "moduleId": 3, "difficulty": "easy",
+      "stem": "What is the 'five-tuple' of a network flow?",
+      "options": ["Five packets", "src IP, src port, dst IP, dst port, protocol", "Five seconds of capture", "TCP flags SYN/ACK/RST/FIN/PSH"],
+      "answer": 1,
+      "rationale": "A flow is uniquely identified by source address/port, destination address/port, and protocol — the key Zeek-style conn logs emit."
+    },
+    {
+      "id": "q-m3-2", "moduleId": 3, "difficulty": "medium",
+      "stem": "One internal host opens 25+ connections to distinct ports on one peer within two minutes. Most likely?",
+      "options": ["A backup job", "A port scan (T1046)", "A DNS query", "Software update"],
+      "answer": 1,
+      "rationale": "A clean sweep of sequential ports from one source is service discovery — exactly what the kit's NET-CONN-BURST-001 rule is tuned to catch."
+    },
+    {
+      "id": "q-m3-3", "moduleId": 3, "difficulty": "hard",
+      "stem": "A server uploads ~2.4 MB every 60 seconds to one external IP with tiny downloads. Two strongest signals combine to suggest…",
+      "options": ["CDN caching", "Beaconing + staged exfiltration", "NAT translation", "A slow video call"],
+      "answer": 1,
+      "rationale": "Regular intervals with constant-size uploads are beaconing; sustained outbound asymmetry from a 'quiet' server is exfiltration (T1048). Both patterns appear in the telly sample."
+    },
+    {
+      "id": "q-m3-4", "moduleId": 3, "difficulty": "medium",
+      "stem": "Why can 'the traffic is encrypted, so it's fine' be a pitfall?",
+      "options": ["Encryption hides content but NOT timing, sizes, and destinations", "Encryption is illegal", "Encrypted flows cannot be logged", "It is not a pitfall"],
+      "answer": 1,
+      "rationale": "Module 3 pitfall: flow metadata (intervals, byte counts, peers) remains visible and is precisely where beaconing and exfiltration detection operates."
+    },
+    {
+      "id": "q-m3-5", "moduleId": 3, "difficulty": "easy",
+      "stem": "Baselining for anomalies, why must you choose the baseline week carefully?",
+      "options": ["Any week works", "A week with a backup job makes 'abnormal' look normal", "Weekends have no traffic", "Baselines must span exactly 7 days"],
+      "answer": 1,
+      "rationale": "Module 3 pitfall: a baseline that includes an unusual-but-benign event (bulk backups) trains you to accept the attacker's pattern as routine."
+    },
+    {
+      "id": "q-m4-1", "moduleId": 4, "difficulty": "easy",
+      "stem": "Which NIST-style phase follows containment in the IR lifecycle?",
+      "options": ["Preparation", "Eradication", "Detection", "Lessons learned comes immediately after containment"],
+      "answer": 1,
+      "rationale": "Lifecycle: Preparation → Detection & Analysis → Containment → Eradication → Recovery → Post-Incident (lessons learned). Eradication removes the attacker's foothold."
+    },
+    {
+      "id": "q-m4-2", "moduleId": 4, "difficulty": "hard",
+      "stem": "You need to stop active exploitation but preserve volatile evidence. Best call?",
+      "options": ["Reboot immediately", "Isolate the host from the network (keep memory intact), capture evidence, then remediate", "Format the disk", "Wait for the attacker to leave"],
+      "answer": 1,
+      "rationale": "Module 4 pitfall: rebooting destroys memory (injected code, keys, connections). Network isolation stops the attacker while RAM contents remain capturable."
+    },
+    {
+      "id": "q-m4-3", "moduleId": 4, "difficulty": "medium",
+      "stem": "Why does the triage kit write reports with a 'Verdict: analyst decision pending' footer?",
+      "options": ["A bug", "Tools draft evidence and recommendations; the analyst owns the final call", "Legal requirement to be vague", "Reports are unfinished"],
+      "answer": 1,
+      "rationale": "Human-in-the-loop by design: the pipeline produces reproducible evidence and suggested next steps, but accountability and containment authority stay with a person."
+    },
+    {
+      "id": "q-m4-4", "moduleId": 4, "difficulty": "medium",
+      "stem": "Which artifact set best supports chain-of-custody in your case record?",
+      "options": ["Memory of the timeline", "UTC-stamped notes, hashed evidence files, saved queries and report outputs", "Screenshots only", "A verbal handoff"],
+      "answer": 1,
+      "rationale": "Module 4 'we'll remember the timeline' pitfall: memory fades within hours. Timestamped notes + hashes + saved artifacts make the record auditable and reproducible."
+    },
+    {
+      "id": "q-m4-5", "moduleId": 4, "difficulty": "easy",
+      "stem": "The exec summary of your incident report should lead with…",
+      "options": ["Raw packet dumps", "Impact, status, and requested decisions", "Your tooling stack", "Regex patterns"],
+      "answer": 1,
+      "rationale": "Executives need impact, current state, and what you need from them; technical annexes carry the detail. Leading with dumps buries the decision."
+    },
+    {
+      "id": "q-m5-1", "moduleId": 5, "difficulty": "easy",
+      "stem": "Sigma-style detection-as-code primarily gives you…",
+      "options": ["Faster CPUs", "Version-controlled, testable, shareable rules", "Automatic incident response", "Vendor lock-in"],
+      "answer": 1,
+      "rationale": "Rules in files get peer review, tests against golden samples, and portability across SIEM backends — the engineering discipline the module teaches."
+    },
+    {
+      "id": "q-m5-2", "moduleId": 5, "difficulty": "hard",
+      "stem": "A rule matches every Sysmon Event ID 1 event and floods the queue. Root cause?",
+      "options": ["Regex too broad — pattern should target the specific image/command, not the event type", "Sysmon is broken", "Threshold too high", "Wrong ATT&CK mapping"],
+      "answer": 1,
+      "rationale": "Event ID 1 fires on every process creation. The pattern must discriminate (e.g., specific binary name like uvnc_helper) — that's the module's overfitting/broad-pattern pitfall."
+    },
+    {
+      "id": "q-m5-3", "moduleId": 5, "difficulty": "medium",
+      "stem": "Why validate a new rule against 'golden samples'?",
+      "options": ["To measure CPU cost", "To prove it fires on true positives AND stays quiet on benign noise", "To satisfy the vendor", "It is optional decoration"],
+      "answer": 1,
+      "rationale": "Golden samples encode both attack behavior and benign behavior; a rule that can't pass both is either blind or noisy — usually both over its life."
+    },
+    {
+      "id": "q-m5-4", "moduleId": 5, "difficulty": "medium",
+      "stem": "Threat hunting differs from alert triage because it…",
+      "options": ["Uses only antivirus", "Starts from a hypothesis without a fired alert", "Is only for red teams", "Requires no telemetry"],
+      "answer": 1,
+      "rationale": "Hunting is proactive: formulate a hypothesis (e.g., 'a backdoored VNC tool phones home'), query telemetry for it, and turn validated hits into new detections."
+    },
+    {
+      "id": "q-m5-5", "moduleId": 5, "difficulty": "easy",
+      "stem": "loadRules() rejects a rule whose pattern is '[unclosed'. Why fail loudly at load time?",
+      "options": ["Style preference", "Broken regex would silently zero-match in production — fail fast with the rule id", "JSON cannot hold regex", "To annoy engineers"],
+      "answer": 1,
+      "rationale": "A non-compiling pattern is invisible in a live SIEM: it just never fires. Validation at load time converts a silent coverage gap into an immediate, named error."
+    },
+    {
+      "id": "q-m6-1", "moduleId": 6, "difficulty": "easy",
+      "stem": "In the kit, which advisor runs by default with zero configuration?",
+      "options": ["RemoteAdvisor", "HeuristicAdvisor", "No advisor runs", "GPT-4"],
+      "answer": 1,
+      "rationale": "HeuristicAdvisor derives advice deterministically from the report — offline-safe, used as sandbox default and as fallback when remote advisors fail."
+    },
+    {
+      "id": "q-m6-2", "moduleId": 6, "difficulty": "hard",
+      "stem": "Where does AI assistance NOT belong in SOC operations?",
+      "options": ["First-draft triage notes", "Final containment authority and unvalidated IOC claims", "Summarizing case history", "Suggesting hunting hypotheses"],
+      "answer": 1,
+      "rationale": "Module 6 boundary: AI drafts and accelerates; humans decide containment. Hallucinated IOCs can cause blocking legitimate business partners."
+    },
+    {
+      "id": "q-m6-3", "moduleId": 6, "difficulty": "medium",
+      "stem": "Why schema-validate AI output (summary/priority/steps/caveats)?",
+      "options": ["To save tokens", "Free-form prose cannot be safely consumed by pipelines — validation catches malformed or drifting responses", "Because JSON is trendy", "To remove caveats"],
+      "answer": 1,
+      "rationale": "The kit rejects payloads missing required fields and falls back to the heuristic advisor — availability and integrity over cleverness."
+    },
+    {
+      "id": "q-m6-4", "moduleId": 6, "difficulty": "medium",
+      "stem": "Your AI assistant wants to send production logs (with user PII) to a public chatbot for 'better analysis'. Response?",
+      "options": ["Approve — accuracy first", "Refuse: route sensitive data only to governed endpoints; use sanitized/structured inputs", "Approve but use incognito mode", "Ban AI entirely"],
+      "answer": 1,
+      "rationale": "Module 6 pitfall: data-protection rules come first — regulated-industry model governance expects approved endpoints, minimization, and audit trails, not public chatbots."
+    },
+    {
+      "id": "q-m6-5", "moduleId": 6, "difficulty": "easy",
+      "stem": "adviseWithFallback() exists because…",
+      "options": ["Remote endpoints always work", "An unavailable or malformed AI response must never block triage", "Heuristics are more accurate", "Fallbacks reduce cost"],
+      "answer": 1,
+      "rationale": "Resilience pattern: try the remote advisor, catch any failure (network, timeout, schema), and continue with the deterministic advisor so the queue keeps moving."
+    }
+  ]
+}

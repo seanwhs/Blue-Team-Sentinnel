@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sentinel-triage-kit — Live Sandbox</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; background: #0b1220; color: #dbe7ff; }
+      header { padding: 14px 18px; border-bottom: 1px solid #1d2c4a; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      header h1 { font-size: 15px; margin: 0; letter-spacing: 0.4px; }
+      .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid #2a3f6b; color: #9db4e8; }
+      .badge.sandbox { border-color: #7a5a17; color: #f2c14e; background: #2a220e; }
+      main { padding: 18px; display: grid; gap: 14px; max-width: 1080px; margin: 0 auto; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      button { font: inherit; background: #14203c; color: #dbe7ff; border: 1px solid #2a3f6b; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+      button:hover { background: #1b2c52; }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      button.primary { background: #14335a; border-color: #2e6da4; }
+      #drop { border: 2px dashed #2a3f6b; border-radius: 12px; padding: 26px; text-align: center; color: #7f95c4; font-size: 13px; }
+      #drop.over { border-color: #2e6da4; background: #0f1c36; }
+      .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+      .chip { background: #101a30; border: 1px solid #22335a; border-radius: 8px; padding: 8px 12px; font-size: 12px; }
+      .chip b { color: #ffffff; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #1d2c4a; }
+      th { color: #9db4e8; font-weight: 600; }
+      .sev-critical { color: #ff7b72; font-weight: 700; }
+      .sev-high { color: #ffb454; font-weight: 700; }
+      .sev-medium { color: #f2e14e; }
+      .sev-low { color: #9db4e8; }
+      pre { background: #0a0f1d; border: 1px solid #1d2c4a; border-radius: 10px; padding: 14px; font-size: 12px; overflow: auto; max-height: 420px; white-space: pre-wrap; }
+      section h2 { font-size: 13px; color: #9db4e8; margin: 6px 0; text-transform: uppercase; letter-spacing: 1px; }
+      .hidden { display: none; }
+      footer { padding: 10px 18px; font-size: 11px; color: #586e9c; border-top: 1px solid #1d2c4a; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>sentinel-triage-kit · live sandbox</h1>
+      <span id="offline-badge" class="badge sandbox hidden">Running in client-side sandbox mode — no backend, everything stays in this tab</span>
+      <span class="badge">v1.0.0 · MIT</span>
+      <span class="badge">sample data only</span>
+    </header>
+    <main>
+      <div id="drop">Drop a <code>.log</code> / <code>.jsonl</code> file here — or use a sample below. Nothing leaves the browser.</div>
+      <div class="row">
+        <button class="sample primary" data-sample="brutus-auth.log">SSH brute force (auth.log)</button>
+        <button class="sample" data-sample="webshell-portscan.jsonl">Port scan (network)</button>
+        <button class="sample" data-sample="unit42-sysmon.jsonl">Sysmon persistence (windows)</button>
+        <button class="sample" data-sample="telly-exfil.jsonl">Exfil beacon (network)</button>
+        <input id="file" type="file" accept=".log,.jsonl,.txt,.eml" hidden />
+        <button id="pick">Choose file…</button>
+        <button id="reset" disabled>Reset sandbox state</button>
+      </div>
+      <section id="stats-section" class="hidden">
+        <h2>Pipeline stats</h2>
+        <div id="stats" class="stats"></div>
+      </section>
+      <section id="findings-section" class="hidden">
+        <h2>Findings</h2>
+        <table>
+          <thead><tr><th>Severity</th><th>Finding</th><th>Count</th><th>ATT&amp;CK</th><th>Rule</th></tr></thead>
+          <tbody id="findings"></tbody>
+        </table>
+      </section>
+      <section id="report-section" class="hidden">
+        <h2>Triage report (markdown)</h2>
+        <pre id="report"></pre>
+      </section>
+    </main>
+    <footer>Blue Team Sentinel training sandbox · all datasets are synthetic · the analyst signs every verdict.</footer>
+    <script type="module" src="./src/demo/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+Received: from mail-phishexample-net (mail.phishexample.net [198.51.100.77])
+        by mx.corp.example (Postfix) with ESMTPS id 4A1B2C3D4E
+        for <accounts@corp.example>; Sat, 14 Mar 2026 08:15:22 +0000 (UTC)
+Authentication-Results: mx.corp.example; spf=pass smtp.mailfrom=phishexample.net; dkim=pass header.d=phishexample.net; dmarc=none action=none header.from=phishexample.net
+From: "Netflix Member Services" <billing@phishexample.net>
+Reply-To: runpayments@fastmail-cache.example
+Return-Path: <bounce@phishexample.net>
+To: accounts@corp.example
+Subject: [Action Required] Your last payment failed - membership on hold
+Date: Sat, 14 Mar 2026 08:15:20 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="K3TCHUP-MIX-001"
+
+--K3TCHUP-MIX-001
+Content-Type: text/plain; charset=utf-8
+
+Your payment method was declined and your membership is on hold.
+Update your billing details within 24 hours to keep watching.
+
+--K3TCHUP-MIX-001
+Content-Type: application/octet-stream; name="Invoice_2026_03.pdf.bin"
+Content-Disposition: attachment; filename="Invoice_2026_03.pdf.bin"
+
+UEsDBBQAAAgAAM Synthetic attachment placeholder bytes for the training sample.
+--K3TCHUP-MIX-001--

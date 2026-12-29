@@ -1,0 +1,28 @@
+{
+  "name": "sentinel-triage-kit",
+  "version": "1.0.0",
+  "description": "Blue Team Sentinel reference application: SOC log parsing, detection rules, ATT&CK mapping, triage pipeline, reporting, and AI advisor adapters (FOSS, MIT).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "sentinel": "./dist/cli.js"
+  },
+  "scripts": {
+    "build:lib": "tsup src/index.ts --format esm --dts --out-dir dist --clean && tsup src/cli.ts --format esm --out-dir dist --clean=false",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "build": "npm run build:lib && npm run build:demo",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.0",
+    "vitest": "3.2.4"
+  }
+}
