@@ -60,6 +60,10 @@ jobs:
         env:
           VITE_BASE: /${{ env.REPO_NAME }}/
 
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: website
+
       - name: Playwright E2E smoke
         run: npm run e2e --prefix website
 
